@@ -1,0 +1,27 @@
+services:
+  amf-control-room:
+    build: .
+    container_name: amf-control-room
+    ports:
+      - "8765:8765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - AMF_UI_HOST=0.0.0.0
+      - EXPOSURE_PORT=8080
+    volumes:
+      - ./logs:/app/logs
+      - ./workspace:/app/workspace
+
+  exposure-app:
+    build: .
+    container_name: amf-exposure-app
+    command: ["python", "workspace/exposure/app.py", "--host", "0.0.0.0", "--port", "8080", "--db", "/app/logs/exposure.db", "--scan-root", "/app"]
+    ports:
+      - "8080:8080"
+    depends_on:
+      - amf-control-room
+    volumes:
+      - ./logs:/app/logs
+      - ./examples:/app/examples:ro

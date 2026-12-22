@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project A.M.F. — BAND Factory Control Room</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-left">
+      <div class="logos">
+        <span class="starfield">STARFIELD LABS</span>
+        <span class="sep">|</span>
+        <span class="band-pill">BAND</span>
+      </div>
+      <h1>PROJECT A.M.F. — Autonomous Multi-Agent Software Factory</h1>
+      <p class="subtitle">Zero-steering Planner &rarr; Builder &rarr; Checker handoff pipeline with open-weight models</p>
+    </div>
+    <div class="hero-right">
+      <span id="statusBadge" class="status-badge idle">IDLE</span>
+      <span id="roomBadge" class="meta-pill">#factory-room-01</span>
+      <a id="exposureLink" href="http://localhost:8080" target="_blank" class="btn secondary">Open EXPOSURE App &nearr;</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Column 1: Controls & Agent Pipeline -->
+    <section class="panel">
+      <h2>1. Autonomous Pipeline &amp; Agents</h2>
+      <form id="runForm" class="run-form">
+        <label for="goalInput">Software Objective</label>
+        <textarea id="goalInput" rows="3"></textarea>
+        <div class="form-row">
+          <select id="modeSelect">
+            <option value="demo">Demo Mode (Offline Deterministic)</option>
+            <option value="llm">Open-Weight LLM Mode (API / Ollama)</option>
+          </select>
+          <label class="checkbox">
+            <input type="checkbox" id="selfHealToggle" />
+            <span>Demo Self-Heal Loop</span>
+          </label>
+        </div>
+        <button type="submit" id="runBtn" class="btn primary">Run Factory Pipeline</button>
+      </form>
+      <div id="runFeedback" class="feedback"></div>
+
+      <div class="agent-cards" id="agentCards"></div>
+
+      <div class="metrics" id="runMetrics"></div>
+    </section>
+
+    <!-- Column 2: BAND Desktop Room Live Transcript -->
+    <section class="panel room-panel">
+      <div class="room-header">
+        <span class="room-title">BAND Room: <strong id="roomTitle">#factory-room-01</strong></span>
+        <span class="muted" id="msgCount">0 messages</span>
+      </div>
+      <div id="roomFeed" class="room-feed"></div>
+    </section>
+
+    <!-- Column 3: Generated Artifacts Inspector -->
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="report">Verification Report</button>
+        <button class="tab" data-tab="factory">FACTORY.md</button>
+      </div>
+      <div id="tabReport" class="tab-content active">
+        <pre id="reportPre" class="code-box">No verification report yet. Click "Run Factory Pipeline".</pre>
+      </div>
+      <div id="tabFactory" class="tab-content">
+        <pre id="factoryPre" class="code-box">No FACTORY.md generated yet.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Build EXPOSURE, a local-first cybersecurity vulnerability manager with SQLite storage, an AST static security scanner, a REST API with security headers, a dark web dashboard, and automated unit + integration tests.

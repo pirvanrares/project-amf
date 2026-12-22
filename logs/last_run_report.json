@@ -1,0 +1,63 @@
+{
+  "started_at": "2026-12-21T14:31:15Z",
+  "finished_at": "2026-12-21T14:31:17Z",
+  "elapsed_ms": 1897.1,
+  "mode": "demo",
+  "transport": "local",
+  "room": "#factory-room-01",
+  "goal": "Build EXPOSURE, a local-first cybersecurity vulnerability manager with SQLite storage, an AST static security scanner, a REST API with security headers, a dark web dashboard, and automated unit + integration tests.",
+  "success": true,
+  "attempts_used": 1,
+  "project_name": "EXPOSURE — Cybersecurity Vulnerability Manager",
+  "workspace_dir": "workspace/exposure",
+  "spec_file": "logs/FACTORY_generated.md",
+  "agents": [
+    {
+      "name": "Planner Agent",
+      "role": "PLANNER",
+      "model": "llama3.1:70b"
+    },
+    {
+      "name": "Builder Agent",
+      "role": "BUILDER",
+      "model": "qwen2.5-coder:32b"
+    },
+    {
+      "name": "Checker Agent",
+      "role": "CHECKER",
+      "model": "mistral:latest"
+    }
+  ],
+  "build": {
+    "attempt": 1,
+    "workspace_dir": "workspace/exposure",
+    "files_written": [
+      "db.py",
+      "scanner.py",
+      "seed_data.py",
+      "app.py",
+      "static/index.html",
+      "static/style.css",
+      "static/app.js",
+      "tests/test_exposure.py"
+    ],
+    "total_lines": 1325,
+    "notes": "Implementation complete: SQLite backend, AST/regex scanner, REST API, dark cybersecurity UI, and automated unittest suite.",
+    "model_used": "qwen2.5-coder:32b (deterministic-demo)"
+  },
+  "check": {
+    "attempt": 1,
+    "passed": true,
+    "syntax_errors": [],
+    "missing_files": [],
+    "security_findings": [],
+    "tests_total": 6,
+    "tests_passed": 6,
+    "tests_failed": 0,
+    "test_output": "test_invalid_severity_rejected (test_exposure.TestExposureDB) ... ok\ntest_seed_and_crud_lifecycle (test_exposure.TestExposureDB) ... ok\ntest_health_summary_and_lifecycle (test_exposure.TestExposureHTTPServer) ... ok\ntest_local_scan_endpoint (test_exposure.TestExposureHTTPServer) ... ok\ntest_static_traversal_blocked (test_exposure.TestExposureHTTPServer) ... ok\ntest_detects_real_patterns (test_exposure.TestExposureScanner) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.583s\n\nOK",
+    "summary": "Verification passed (6/6 tests successful, 0 blocking security defects, 0 syntax errors).",
+    "model_used": "mistral:latest (deterministic-demo)",
+    "blocking_count": 0
+  },
+  "message_count": 5
+}

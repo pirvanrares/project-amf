@@ -1,0 +1,4 @@
+# Zero mandatory runtime dependencies!
+# Project A.M.F. and the generated EXPOSURE app run purely on Python 3.10+ stdlib.
+# Optional dev tooling:
+pytest>=8.0
